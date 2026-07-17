@@ -1,0 +1,321 @@
+# Sistema de Concessionária em Go
+
+Sistema desenvolvido em **Go (Golang)** para gerenciamento de uma concessionária, permitindo o cadastro e gerenciamento de clientes e veículos através de um menu interativo no terminal.
+
+---
+
+# Objetivo
+
+O objetivo deste projeto é aplicar conceitos fundamentais da linguagem Go, como:
+
+- Estruturas (Structs)
+- Pacotes (Packages)
+- Funções
+- Modularização
+- Validação de dados
+- Organização de código
+- Entrada e saída de dados pelo terminal
+
+---
+
+# Funcionalidades
+
+## Cadastro de Clientes
+
+Permite cadastrar um cliente informando:
+
+- Nome
+- CPF
+- Telefone
+- Email
+- Idade
+
+Os dados são validados antes do cadastro.
+
+---
+
+## Cadastro de Carros
+
+Permite cadastrar veículos informando:
+
+- Marca
+- Modelo
+- Ano
+- Preço
+- Potência do motor
+- Capacidade do tanque de combustível
+
+Todos os campos passam por validações antes da criação do objeto.
+
+---
+
+# Estrutura do Projeto
+
+```
+Projeto/
+│
+├── cliente/
+│   ├── cliente.go
+│   ├── cadastrarCliente.go
+│   └── validacaoCliente.go
+│
+├── carro/
+│   ├── carro.go
+│   ├── motor.go
+│   ├── cadastrarCarro.go
+│   └── validacaoCarro.go
+│
+└── main.go
+```
+
+Cada pacote possui uma responsabilidade específica, tornando o código organizado e de fácil manutenção.
+
+---
+
+# Estrutura das Entidades
+
+## Cliente
+
+```go
+type Cliente struct {
+    Nome     string
+    CPF      string
+    Telefone int
+    Email    string
+    Idade    int
+    ID       int
+}
+```
+
+### Descrição
+
+| Campo | Tipo | Descrição |
+|--------|------|-----------|
+| Nome | string | Nome completo do cliente |
+| CPF | string | CPF do cliente |
+| Telefone | int | Número de telefone |
+| Email | string | Endereço eletrônico |
+| Idade | int | Idade do cliente |
+| ID | int | Identificador único |
+
+---
+
+## Motor
+
+```go
+type Motor struct {
+    Potencia float64
+    Combustivel float64
+}
+```
+
+### Descrição
+
+| Campo | Tipo | Descrição |
+|--------|------|-----------|
+| Potencia | float64 | Potência em cavalos (CV) |
+| Combustivel | float64 | Capacidade do tanque em litros |
+
+---
+
+## Carro
+
+```go
+type Carro struct {
+    Marca  string
+    Modelo string
+    Ano    int
+    Preco  float64
+    Motor  Motor
+    ID     int
+}
+```
+
+### Descrição
+
+| Campo | Tipo | Descrição |
+|--------|------|-----------|
+| Marca | string | Fabricante do veículo |
+| Modelo | string | Modelo do veículo |
+| Ano | int | Ano de fabricação |
+| Preco | float64 | Valor do veículo |
+| Motor | Motor | Informações do motor |
+| ID | int | Identificador do veículo |
+
+---
+
+# Validações
+
+## Cliente
+
+O sistema realiza as seguintes validações:
+
+- Nome não pode ser vazio.
+- Idade deve estar entre 1 e 100 anos.
+
+---
+
+## Carro
+
+O sistema verifica:
+
+- Marca obrigatória.
+- Modelo obrigatório.
+- Ano maior que zero.
+- Preço não pode ser negativo.
+- Potência maior que zero.
+- Capacidade do tanque maior que zero.
+
+---
+
+# Fluxo de Funcionamento
+
+## Cadastro de Cliente
+
+```
+Início
+
+↓
+
+Solicita Nome
+
+↓
+
+Valida Nome
+
+↓
+
+Solicita CPF
+
+↓
+
+Solicita Telefone
+
+↓
+
+Solicita Email
+
+↓
+
+Solicita Idade
+
+↓
+
+Valida Idade
+
+↓
+
+Cliente criado
+
+↓
+
+Retorna Cliente
+```
+
+---
+
+## Cadastro de Carro
+
+```
+Início
+
+↓
+
+Solicita Marca
+
+↓
+
+Valida Marca
+
+↓
+
+Solicita Modelo
+
+↓
+
+Valida Modelo
+
+↓
+
+Solicita Ano
+
+↓
+
+Valida Ano
+
+↓
+
+Solicita Preço
+
+↓
+
+Valida Preço
+
+↓
+
+Solicita Potência
+
+↓
+
+Valida Potência
+
+↓
+
+Solicita Capacidade do Tanque
+
+↓
+
+Valida Capacidade
+
+↓
+
+Cria Motor
+
+↓
+
+Cria Carro
+
+↓
+
+Retorna Carro
+```
+
+---
+
+# Tecnologias Utilizadas
+
+- Go (Golang)
+- Terminal (CLI)
+- Pacotes da biblioteca padrão:
+  - fmt
+  - strings
+
+---
+
+# Conceitos Aplicados
+
+- Organização em pacotes
+- Structs
+- Composição de Structs
+- Funções
+- Modularização
+- Validação de dados
+- Entrada e saída pelo terminal
+- Reutilização de código
+- Laços de repetição
+- Estruturas condicionais
+
+---
+
+# Possíveis Melhorias
+
+Algumas melhorias que podem ser implementadas em versões futuras:
+
+- Validação de CPF.
+- Validação de e-mail.
+- Validação de telefone.
+- Geração automática de IDs.
+- Persistência dos dados em arquivos ou banco de dados.
+- Interface gráfica ou API REST.
+- Tratamento de erros nas entradas do usuário.
+- Listagem, edição e exclusão de clientes e veículos.
